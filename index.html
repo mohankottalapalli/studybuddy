@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>StudyBuddy — Make room to focus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="StudyBuddy home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v16H7.75A2.75 2.75 0 0 0 5 20.75v-16Z"/><path d="M5 5v15.75A2.25 2.25 0 0 1 7.25 18H20M9 6h7M9 9.5h7"/></svg></span>
+        <span>study<span class="brand-light">buddy</span></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#dashboard" class="nav-item active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>Dashboard</a>
+        <a href="#tasks" class="nav-item" data-page="tasks"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span>My tasks<span class="nav-count" id="navTaskCount">0</span></a>
+        <a href="#planner" class="nav-item" data-page="planner"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></span>Study planner</a>
+        <a href="#progress" class="nav-item" data-page="progress"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg></span>Progress</a>
+      </nav>
+      <div class="nav-label nav-label-bottom">PERSONAL</div>
+      <nav class="main-nav" aria-label="Personal navigation">
+        <a href="#profile" class="nav-item" data-page="profile"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>Profile</a>
+        <a href="#settings" class="nav-item" data-page="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.6a7.9 7.9 0 0 1-1.7 1l-.2 1.5h-3l-.3-1.5a7.9 7.9 0 0 1-1.7-1l-1.4.6-1.5-2.6 1.2-.9a7.7 7.7 0 0 1 0-2l-1.2-.9 1.5-2.6 1.4.6a7.9 7.9 0 0 1 1.7-1l.3-1.5h3l.2 1.5a7.9 7.9 0 0 1 1.7 1l1.4-.6 1.5 2.6-1.1.9a7.7 7.7 0 0 1-.1 1.9Z" transform="translate(-1 -1)"/></svg></span>Settings</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="focus-card"><div class="focus-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M16 3h5v5M21 3l-7 7"/></svg></div><div class="focus-title">A little progress<br>goes a long way.</div><div class="focus-caption">Keep your next step simple.</div></div>
+      <button class="user-menu" id="userMenu" aria-label="Open profile"><span class="avatar" id="sideAvatar">S</span><span class="user-meta"><strong id="sideName">Student</strong><small>Free account</small></span><svg class="more-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+      <button class="mobile-close" id="closeNav" aria-label="Close menu">×</button>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-menu" id="openNav" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="pageCrumb">Dashboard</strong></div><div class="top-actions"><span class="today-chip"><span class="today-dot"></span><span id="topDate"></span></span><button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme"><svg viewBox="0 0 24 24"><path d="M20.2 15.7A8.5 8.5 0 0 1 8.3 3.8 8.5 8.5 0 1 0 20.2 15.7Z"/></svg></button></div></header>
+      <section class="page active" id="page-dashboard"></section>
+      <section class="page" id="page-tasks"></section>
+      <section class="page" id="page-planner"></section>
+      <section class="page" id="page-progress"></section>
+      <section class="page" id="page-profile"></section>
+      <section class="page" id="page-settings"></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle"><div class="modal-head"><div><div class="eyebrow">TASK DETAILS</div><h2 id="taskModalTitle">Add a task</h2></div><button class="icon-button close-modal" data-close="taskModal" aria-label="Close">×</button></div><form id="taskForm"><input type="hidden" id="taskId"><label class="field-label" for="taskTitle">Task name</label><input class="text-input" id="taskTitle" maxlength="100" placeholder="e.g. Review lecture notes" required><div class="form-row"><div><label class="field-label" for="taskSubject">Subject</label><input class="text-input" id="taskSubject" maxlength="40" placeholder="e.g. Biology"></div><div><label class="field-label" for="taskDue">Due date</label><input class="text-input" id="taskDue" type="date"></div></div><div class="form-row"><div><label class="field-label" for="taskPriority">Priority</label><select class="text-input" id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div><div><label class="field-label" for="taskStatus">Status</label><select class="text-input" id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div></div><label class="field-label" for="taskDescription">Note <span class="optional">optional</span></label><textarea class="text-input textarea" id="taskDescription" maxlength="240" placeholder="A short note to help you get started"></textarea><div class="modal-actions"><button type="button" class="button button-quiet" data-close="taskModal">Cancel</button><button type="submit" class="button button-primary" id="saveTaskBtn">Add task <span>↗</span></button></div></form></div></div>
+  <div class="modal-backdrop" id="sessionModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="sessionModalTitle"><div class="modal-head"><div><div class="eyebrow">STUDY PLANNER</div><h2 id="sessionModalTitle">Add a study session</h2></div><button class="icon-button close-modal" data-close="sessionModal" aria-label="Close">×</button></div><form id="sessionForm"><input type="hidden" id="sessionId"><label class="field-label" for="sessionTitle">Activity</label><input class="text-input" id="sessionTitle" maxlength="80" placeholder="e.g. Practice calculus" required><div class="form-row"><div><label class="field-label" for="sessionSubject">Subject</label><input class="text-input" id="sessionSubject" maxlength="40" placeholder="e.g. Mathematics"></div><div><label class="field-label" for="sessionDate">Date</label><input class="text-input" id="sessionDate" type="date" required></div></div><div class="form-row"><div><label class="field-label" for="sessionStart">Start time</label><input class="text-input" id="sessionStart" type="time" value="09:00" required></div><div><label class="field-label" for="sessionEnd">End time</label><input class="text-input" id="sessionEnd" type="time" value="10:00" required></div></div><div class="modal-actions"><button type="button" class="button button-quiet" data-close="sessionModal">Cancel</button><button type="submit" class="button button-primary">Save session <span>↗</span></button></div></form></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
