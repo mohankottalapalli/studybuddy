@@ -1,0 +1,20 @@
+# Local environment values and overrides
+.env
+.env.*
+!.env.example
+*.env
+
+# Private credentials and service account files
+/secrets/
+*.secret
+*.secrets
+*service-account*.json
+*firebase-adminsdk*.json
+*credentials*.json
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Local-only Firebase configuration overrides
+firebase-config.local.js

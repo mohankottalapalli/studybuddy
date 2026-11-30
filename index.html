@@ -11,7 +11,28 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <section class="auth-gate" id="authGate" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <a class="auth-brand" href="#dashboard" aria-label="StudyBuddy"><span class="auth-brand-mark">S</span><span>study<span>buddy</span></span></a>
+      <div class="auth-eyebrow">YOUR STUDY SPACE</div>
+      <h1 id="authTitle">Make room to focus.</h1>
+      <p class="auth-intro">Sign in to keep your tasks and study sessions safely in sync.</p>
+      <button class="google-button" id="googleSignIn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.9 6-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.7-5.1c-1.8 1.2-4 1.9-6.8 1.9-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3C9.3 39.6 16.1 44 24 44Z"/><path fill="#FBBC05" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2l6.9-5.3Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4 16.1 4 9.3 8.4 5.9 14.9l6.9 5.3C14.4 15.5 18.8 12 24 12Z"/></svg><span>Continue with Google</span></button>
+      <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+      <div class="auth-mode-switch"><button type="button" class="selected" data-auth-mode="signin">Sign in</button><button type="button" data-auth-mode="signup">Create account</button></div>
+      <form id="authForm" novalidate>
+        <label class="auth-field" id="authNameField" hidden><span>Your name</span><input id="authName" type="text" maxlength="60" autocomplete="name" placeholder="Name"></label>
+        <label class="auth-field"><span>Email</span><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="auth-field"><span>Password</span><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required></label>
+        <button class="auth-forgot" id="forgotPassword" type="button">Forgot password?</button>
+        <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <div class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></div>
+      <button class="auth-signout" id="authSignOut" type="button" hidden>Sign out and try again</button>
+      <p class="auth-footnote">Your study data is private to your account.</p>
+    </div>
+  </section>
+  <div class="app-shell auth-locked">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#dashboard" aria-label="StudyBuddy home">
         <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v16H7.75A2.75 2.75 0 0 0 5 20.75v-16Z"/><path d="M5 5v15.75A2.25 2.25 0 0 1 7.25 18H20M9 6h7M9 9.5h7"/></svg></span>
@@ -49,5 +70,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="firebase-config.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="firebase-backend.js" onerror="window.dispatchEvent(new CustomEvent('studybuddy:firebase-error'))"></script>
 </body>
 </html>
