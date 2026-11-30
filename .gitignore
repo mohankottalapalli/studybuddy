@@ -16,5 +16,5 @@
 *.pfx
 *.key
 
-# Local-only Firebase configuration overrides
-firebase-config.local.js
+# Local-only Supabase configuration overrides
+supabase-config.local.js

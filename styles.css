@@ -1631,7 +1631,7 @@ body.dark .nav-item.active::before { background: var(--accent); }
   .breadcrumb > span:first-child, .crumb-slash { display: none; }
   .top-actions { gap: 9px; }
 }
-/* ── Firebase sign-in ── */
+/* ── Account sign-in ── */
 [hidden] { display:none !important; }
 .app-shell.auth-locked { display:none; }
 .auth-gate { min-height:100vh; display:grid; place-items:center; padding:28px 16px; background:var(--bg); }
@@ -1661,6 +1661,7 @@ body.dark .nav-item.active::before { background: var(--accent); }
 .auth-submit:hover { background:var(--accent-dark); }
 .auth-feedback { margin-top:12px; color:var(--red); font-size:11px; line-height:1.5; }
 .auth-feedback:empty { display:none; }
+.auth-feedback.success { color:var(--green); }
 .auth-signout { margin:8px auto 0; display:block; border:0; background:transparent; color:var(--accent); font-size:11px; font-weight:600; }
 .auth-footnote { margin:20px 0 0; padding-top:15px; border-top:1px solid var(--line); color:var(--muted); text-align:center; font-size:10px; }
 body.dark .auth-card h1,body.dark .auth-field>span { color:var(--ink); }
